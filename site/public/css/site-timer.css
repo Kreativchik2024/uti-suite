@@ -1,0 +1,55 @@
+#site-timer { position:relative; flex:none; margin-left:4px; }
+#site-timer[hidden], #site-timer [hidden] { display:none !important; }
+.site-clock {
+    display:flex; align-items:center; justify-content:center; min-height:44px;
+    background:#101e36; color:#fff; border:1px solid #425675; border-radius:11px;
+    padding:4px 10px; font-size:14px; font-weight:700; white-space:nowrap;
+}
+.site-clock [data-digits] { display:flex; align-items:center; }
+.site-clock [data-digits] > span { display:grid; text-align:center; min-width:40px; }
+.site-clock [data-digits] > span + span { border-left:1px solid #425675; }
+.site-clock b { font:700 23px/1.05 Inter, sans-serif; font-variant-numeric:tabular-nums; padding:0 5px; }
+.site-clock small { color:#9ce7ed; font-size:11px; line-height:1.15; font-weight:600; }
+#site-timer.is-finished .site-clock { background:#91263a; border-color:#c9475b; }
+#site-timer [data-open] { position:absolute; inset:0; width:100%; border-radius:11px; cursor:pointer; }
+#site-timer [data-open]:hover, #site-timer [data-open]:focus-visible { outline:2px solid var(--ui-focus); outline-offset:2px; }
+#timer-controls { margin:auto; padding:22px; width:min(390px,94vw); border-radius:16px; background:var(--ui-surface); color:var(--ui-text); border:1px solid var(--ui-border); }
+#timer-controls::backdrop { background:#08142788; }
+#timer-controls .timer-heading, #timer-controls .timer-actions { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+#timer-controls h2 { font-size:20px; font-weight:700; }
+#timer-controls [data-close] { font-size:26px; }
+#timer-controls p { font-size:14px; color:var(--ui-muted); margin:6px 0 18px; }
+#timer-controls [role=alert] { color:var(--ui-bad); }
+#timer-controls label { display:block; font-size:14px; font-weight:600; }
+#timer-controls input { display:block; width:100%; min-width:0; background:var(--ui-surface-2); color:var(--ui-text); border:1px solid var(--ui-field-border); border-radius:8px; margin-top:6px; padding:10px; font-size:16px; }
+#timer-intro:modal {
+    display:grid; place-items:center; box-sizing:border-box; margin:0; padding:0;
+    width:100%; height:100%; max-width:none; max-height:none; border:0;
+    background:radial-gradient(ellipse at 50% 40%, #193657, #091323 75%);
+    color:white; text-align:center;
+}
+#timer-intro::backdrop { background:#091323; }
+#timer-intro h2 { font-size:clamp(22px,min(5vw,10vh),90px); letter-spacing:.18em; font-weight:800; color:#9ce7ed; }
+.timer-intro-values { display:flex; justify-content:center; margin-top:5vh; }
+.timer-intro-values > span { min-width:24vw; padding:0 2vw; font-size:clamp(16px,min(3vw,7vh),54px); color:#c5d6ec; }
+.timer-intro-values > span + span { border-left:1px solid #48627e; }
+.timer-intro-values b { display:block; font-size:min(14vw,30vh); font-weight:800; font-variant-numeric:tabular-nums; line-height:1.15; color:white; }
+.timer-intro-values > span:first-child b { font-size:min(var(--days-size,14vw),30vh); }
+@media (min-width:1200px) {
+    .ui-nav:has(#site-timer:not([hidden])) > .max-w-7xl { max-width:1460px; }
+}
+@media (min-width:1280px) {
+    html[data-ui-theme="terminal"] .ui-nav { backdrop-filter:none; -webkit-backdrop-filter:none; }
+    html[data-ui-theme="terminal"] #site-timer { position:fixed; right:14px; top:8px; }
+    html[data-ui-theme="terminal"] .ui-app:has(#site-timer:not([hidden])) { padding-top:66px; }
+    html[data-ui-theme="terminal"] .ui-nav:has(#site-timer) .ui-nav__links { display:flex; }
+    html[data-ui-theme="terminal"] .ui-nav:has(#site-timer) :is(.ui-nav__burger,.ui-nav__mobile) { display:none !important; }
+}
+@media (max-width:420px) {
+    .ui-nav:has(#site-timer:not([hidden])) > .max-w-7xl { padding-inline:6px; }
+    .ui-nav:has(#site-timer:not([hidden])) > .max-w-7xl > .flex,
+    .ui-nav:has(#site-timer:not([hidden])) > .max-w-7xl > .flex > div:last-child { gap:2px; }
+    .site-clock { padding:3px 4px; font-size:12px; }
+    .site-clock [data-digits] > span { min-width:32px; }
+    .site-clock b { font-size:20px; padding-inline:3px; }
+}

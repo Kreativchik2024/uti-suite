@@ -1,0 +1,49 @@
+/* ============================================================
+   Верхнее меню (layouts/navigation.blade.php).
+
+   Брейкпоинт 1200 px: ниже — бургер и мобильное меню, от 1200 —
+   полная строка разделов. В Tailwind такого брейкпоинта нет,
+   поэтому правила здесь (подключается через filemtime, сборка
+   vite не нужна). Цвета/углы задают темы (public/css/themes/*),
+   тут только раскладка.
+   ============================================================ */
+
+/* Классы hidden md:flex на строке разделов оставлены как крючок для темы «Терминал»
+   (terminal.css: .md\:flex); видимость решает селектор ниже — он специфичнее. */
+.ui-nav .ui-nav__links { display: none; }
+
+@media (min-width: 1380px) {
+    .ui-nav .ui-nav__links { display: flex; }
+    .ui-nav .ui-nav__burger,
+    .ui-nav .ui-nav__mobile { display: none !important; }
+}
+
+/* Для крупного таймера нужно ещё 180 px в строке. */
+@media (min-width:1200px) and (max-width:1379.98px) {
+    .ui-nav:not(:has(#site-timer:not([hidden]))) .ui-nav__links { display:flex; }
+    .ui-nav:not(:has(#site-timer:not([hidden]))) :is(.ui-nav__burger,.ui-nav__mobile) { display:none !important; }
+}
+
+/* 1200–1279: поуже. Таймер ПИН прячем (как раньше до xl), список — в title и меню пользователя.
+   Темы со своими отступами (bunker, terminal) перебивают правило — у них селектор специфичнее. */
+@media (min-width: 1200px) and (max-width: 1279.98px) {
+    .ui-nav .ui-navlink { padding-left: .6rem; padding-right: .6rem; }
+    .ui-nav .ui-navlink .ui-nav__pin,
+    .ui-nav .ui-navlink .ui-nav__pin-more { display: none; }
+}
+
+/* Пункт «Исполнители»: один ближайший таймер ПИН + «+N» остальных (список — в title) */
+.ui-nav .ui-nav__pin { display: inline-flex; align-items: center; }
+.ui-nav .ui-nav__pin-more {
+    font-size: 11px; font-weight: 600; line-height: 1;
+    color: var(--ui-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Тема «Терминал» от 1280 px — боковая панель шириной ~217 px: таймер ПИН уходит второй строкой
+   вправо, «+N» прячем (список — в title). Селекторы темы не меняются, только дополняются. */
+@media (min-width: 1280px) {
+    html[data-ui-theme="terminal"] .ui-nav .ui-navlink[data-nav-item="workers"] { flex-wrap: wrap; height: auto; min-height: 34px; padding-top: .3rem; padding-bottom: .3rem; }
+    html[data-ui-theme="terminal"] .ui-nav .ui-navlink .ui-nav__pin-more { display: none; }
+    html[data-ui-theme="terminal"] .ui-nav .ui-navlink .ui-nav__pin { margin-left: auto; }
+}

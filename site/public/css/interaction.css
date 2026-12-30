@@ -1,0 +1,144 @@
+/* ============================================================
+   Отклик интерфейса — общий для всех тем (без сборки vite).
+
+   Здесь: курсоры, рамка фокуса с клавиатуры, недоступные элементы,
+   нажатие (:active), занятость (отправка формы / запрос),
+   кликабельные строки таблиц (data-href), сообщения (.ui-flash),
+   всплывающие сообщения (.ui-toast) и окно подтверждения (.ui-confirm).
+   JS к этому файлу — public/js/interaction.js.
+
+   Всё на переменных темы (--ui-*, --sk-*), специфичность низкая:
+   тема (html[data-ui-theme="…"] …) перекрывает любое правило отсюда.
+   ============================================================ */
+
+/* ---------- 21. Курсоры: рука на всём кликабельном ----------
+   --sk-cursor / --sk-cursor-pointer задают оформленные темы (картинки public/img/cursors/),
+   без темы — системные auto / pointer. */
+body { cursor: var(--sk-cursor, auto); }
+html :is(a[href], button, [role="button"], [role="menuitem"], [role="menuitemradio"], [role="option"], [role="tab"],
+    label[for], summary, select, input[type="checkbox"], input[type="radio"], input[type="submit"], input[type="button"],
+    input[type="file"], input[type="range"], .cursor-pointer, [\@click], [x-on\:click], tr[data-href]) { cursor: var(--sk-cursor-pointer, pointer); }
+html :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="file"]):not([type="range"]),
+    textarea, [contenteditable="true"]) { cursor: text; }
+html :is(:disabled, [aria-disabled="true"], .cursor-not-allowed) { cursor: not-allowed; }
+html .cursor-move { cursor: move; }
+html .cursor-zoom-out { cursor: zoom-out; }
+/* Выпадающие списки — системные курсоры: картинка темы при прокрутке списка в Chrome/Windows
+   пропадает (курсор над пунктами меняется на каждом кадре прокрутки), у <select> — над раскрытым списком */
+html :is(select:not(:disabled), .ui-fc-menu, .ui-fc-detail, [role="listbox"]) { cursor: default; }
+html :is(.ui-fc-menu button, [role="listbox"] [role="option"]) { cursor: pointer; }
+
+/* ---------- 21. Рамка фокуса с клавиатуры ----------
+   Мышью — без рамки, Tab — заметное кольцо цвета акцента темы. */
+:where(a[href], button, [role="button"], [role="menuitem"], [role="tab"], [tabindex], summary,
+    input[type="checkbox"], input[type="radio"], input[type="submit"], input[type="button"], input[type="file"]):focus-visible {
+    outline: 2px solid var(--ui-focus, var(--ui-accent, #4f46e5));
+    outline-offset: 2px;
+}
+tr[data-href]:focus-visible { outline: 2px solid var(--ui-focus, var(--ui-accent, #4f46e5)); outline-offset: -2px; }
+
+/* ---------- 21. Недоступное выглядит недоступным ---------- */
+:where(button, input[type="submit"], input[type="button"], .ui-btn, .ui-iconbtn, .ui-section-btn):is(:disabled, [aria-disabled="true"]),
+:where(a)[aria-disabled="true"] {
+    opacity: .5;
+    box-shadow: none;
+    transform: none !important;
+    filter: grayscale(.3);
+}
+
+/* ---------- 22. Занятость: форма отправляется (csrf.js ставит data-submitting) или идёт запрос ---------- */
+html.uti-busy, html.uti-busy body, html.uti-busy * ,
+form[data-submitting], form[data-submitting] *,
+[aria-busy="true"], [aria-busy="true"] * { cursor: progress !important; }
+:where(button, .ui-btn)[aria-busy="true"] { opacity: .7; }
+
+/* ---------- 23. Нажатие и открытый пункт ---------- */
+:where(.ui-navlink, .ui-menu__item, .ui-iconbtn, .ui-section-btn, .ui-segment__item, .ui-linkbtn):active { transform: translateY(1px); }
+.ui-menu__item:active,
+.ui-navlink:active { background: var(--ui-surface-hover); }
+/* открытый пункт: пункт меню/ссылка с aria-current или раскрытая кнопка-группа */
+:where(.ui-menu__item, .ui-navlink)[aria-current="page"],
+:where(.ui-navlink, .ui-section-btn)[aria-expanded="true"] { background: var(--ui-accent-soft); color: var(--ui-accent-text); }
+.ui-table tbody tr[data-href]:active { background: var(--ui-accent-soft); }
+
+/* Пагинация (vendor/pagination/*.blade.php → nav.ui-pager): подсветка, нажатие, текущая страница */
+.ui-pager a { transition: background-color .12s, color .12s; }
+.ui-pager a:hover { background-color: var(--ui-surface-hover) !important; color: var(--ui-text) !important; }
+.ui-pager a:active { background-color: var(--ui-accent-soft) !important; color: var(--ui-accent-text) !important; }
+.ui-pager [aria-current="page"] > span {
+    background-color: var(--ui-accent-soft) !important; color: var(--ui-accent-text) !important;
+    font-weight: 700; border-color: var(--ui-accent) !important;
+}
+.ui-pager p { color: var(--ui-muted) !important; }
+
+/* ---------- 24. Строки таблиц: подсвечиваются только те, что куда-то ведут ----------
+   Ведёт = data-href (обработчик в interaction.js) или кликабельная строка Alpine.
+   Строки со своим фоном (bg-…) не трогаем. */
+.ui-table tbody tr:not([data-href]):not(.cursor-pointer):not([\@click]):not([x-on\:click]):not([class*="bg-"]):hover { background: transparent; }
+
+/* ---------- 25. Сообщения «Сохранено / Ошибка» (components/flash.blade.php) ---------- */
+.ui-flash {
+    display: flex; align-items: flex-start; gap: .6rem;
+    padding: .75rem 1rem; border-radius: var(--ui-radius, 12px);
+    border: 1px solid transparent; font-size: .875rem; font-weight: 500; line-height: 1.4;
+}
+.ui-flash + .ui-flash { margin-top: .5rem; }
+.ui-flash__icon { flex-shrink: 0; width: 1.15rem; height: 1.15rem; margin-top: .05rem; }
+.ui-flash__body { min-width: 0; overflow-wrap: anywhere; }
+.ui-flash__body ul { margin: 0; padding-left: 1.1rem; list-style: disc; }
+.ui-flash__link { margin-left: .5rem; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; color: inherit; white-space: nowrap; }
+.ui-flash--ok    { background: var(--ui-good-soft, #ecfdf5); color: var(--ui-good, #047857); }
+.ui-flash--error { background: var(--ui-bad-soft, #fef2f2);  color: var(--ui-bad, #dc2626); }
+.ui-flash--warn  { background: var(--ui-warn-soft, #fffbeb); color: var(--ui-warn, #b45309); border-color: var(--ui-warn-border, #fde68a); }
+
+/* Всплывающее сообщение для AJAX и «страница осталась внизу» (Uti.toast) */
+.ui-toasts {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 9999;
+    display: flex; flex-direction: column; align-items: center; gap: .5rem;
+    width: max-content; max-width: min(92vw, 560px); pointer-events: none;
+}
+.ui-toast {
+    pointer-events: auto; display: flex; align-items: center; gap: .75rem;
+    padding: .65rem 1rem; border-radius: 10px; font-size: .875rem; font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .18); transition: opacity .4s, transform .4s;
+    background: var(--ui-surface, #fff); color: var(--ui-text, #0f172a); border: 1px solid var(--ui-border, #e2e8f0);
+}
+.ui-toast--ok    { background: var(--ui-good-soft, #dcfce7); color: var(--ui-good, #15803d); border-color: transparent; }
+.ui-toast--error { background: var(--ui-bad-soft, #fee2e2);  color: var(--ui-bad, #b91c1c);  border-color: transparent; }
+html.dark .ui-toast--ok,
+html.dark .ui-toast--error { background-color: var(--sk-popup, var(--ui-surface, #1e293b)); }
+.ui-toast.is-hiding { opacity: 0; transform: translateY(6px); }
+.ui-toast__link { font-weight: 700; text-decoration: underline; text-underline-offset: 2px; color: inherit; white-space: nowrap; }
+.ui-toast__x { margin-left: .25rem; font-size: 1.1rem; line-height: 1; opacity: .7; background: none; border: 0; color: inherit; }
+.ui-toast__x:hover { opacity: 1; }
+
+/* ---------- 26. Окно подтверждения (Uti.confirm, формы с data-confirm) ---------- */
+.ui-confirm {
+    width: min(92vw, 440px); padding: 0; border: 1px solid var(--ui-border, #e2e8f0);
+    border-radius: var(--sk-radius, var(--ui-radius, 12px));
+    background: var(--sk-popup, var(--ui-surface, #fff)); color: var(--ui-text, #0f172a);
+    box-shadow: var(--ui-shadow-lg, 0 20px 40px rgba(0, 0, 0, .25));
+}
+.ui-confirm::backdrop { background: var(--sk-shade, rgba(15, 23, 42, .5)); }
+.ui-confirm__body { padding: 1.25rem 1.25rem 1rem; }
+.ui-confirm__title { margin: 0 0 .4rem; font-size: 1.05rem; font-weight: 700; color: var(--ui-text, #0f172a); }
+.ui-confirm__text { margin: 0; font-size: .9rem; line-height: 1.5; color: var(--ui-text-2, #334155); white-space: pre-line; overflow-wrap: anywhere; }
+.ui-confirm__object { display: block; margin-top: .5rem; padding: .45rem .65rem; border-radius: 8px; background: var(--ui-surface-2, #f1f5f9); color: var(--ui-text, #0f172a); font-weight: 600; overflow-wrap: anywhere; }
+.ui-confirm__actions { display: flex; justify-content: flex-end; gap: .5rem; padding: .75rem 1.25rem 1.1rem; }
+.ui-btn--danger { background: var(--ui-bad, #dc2626); color: #fff; border: 1px solid transparent; }
+.ui-btn--danger:hover { background: color-mix(in srgb, var(--ui-bad, #dc2626) 85%, #000); }
+html.dark .ui-btn--danger { background: #dc2626; }   /* в тёмной --ui-bad светлый: белый текст на нём не читается */
+html.dark .ui-btn--danger:hover { background: #b91c1c; }
+
+/* ---------- 27. Кнопка без варианта (.ui-btn без --primary/--ghost) — видимая вторичная ---------- */
+.ui-btn:not([class*="ui-btn--"]) {
+    background: var(--ui-surface); color: var(--ui-text);
+    border: 1px solid var(--ui-border-strong, var(--ui-border));
+    box-shadow: var(--ui-shadow-sm, 0 1px 2px rgba(15, 23, 42, .06));
+}
+.ui-btn:not([class*="ui-btn--"]):hover { background: var(--ui-surface-hover); border-color: var(--ui-accent); }
+
+/* ---------- 27. Бледный текст — контрастнее ----------
+   --ui-faint (≈2.6:1) годится только для иконок; подсказки в полях — --ui-muted (≥ 4.5:1). */
+.ui-search input::placeholder,
+.ui-input::placeholder { color: var(--ui-muted); opacity: 1; }

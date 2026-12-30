@@ -1,0 +1,41 @@
+#fault-editor [hidden], #fault-editor dialog:not([open]),
+#fault-editor .fc-node__row:has(.fc-node__toggle[aria-expanded=false]) ~ .fc-node__body { display:none }
+#fault-editor .fc-node__toggle[aria-expanded=true] svg { transform:rotate(90deg) }
+#fault-editor .fc-node__row.is-top { background:var(--ui-surface-2); margin-top:.3rem }
+#fault-editor .fc-node__name, #fault-editor .fc-node__actions { flex-wrap:wrap; overflow-wrap:anywhere }
+#fault-editor .fc-node__name { flex:1 1 14rem }
+#fault-editor .fc-code { align-items:center; flex-wrap:wrap; padding-block:.45rem }
+#fault-editor .fc-code:has(input:checked) { background:color-mix(in srgb,var(--ui-accent,#3986dc) 12%,transparent) }
+#fault-editor .ft-open { display:flex; flex:1 1 14rem; min-width:0; align-items:baseline; gap:.7rem; text-align:left }
+#fault-editor .ft-open:hover .fc-code__code { text-decoration:underline }
+#fault-editor .fc-code__code { max-width:42%; min-width:min(5.5rem,42%); overflow-wrap:anywhere }
+.ft-line,.ft-tools { display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; justify-content:space-between }
+#fault-editor .ft-tools { position:sticky; top:var(--ui-header-height,4rem); z-index:5; padding:.75rem 1rem; background:var(--ui-surface,#fff); border-top:1px solid var(--ui-border) }
+.ft-tools input { flex:1 1 17rem; min-width:0 }
+.ft-tools select { width:auto }
+#fault-editor button:disabled { opacity:.5; cursor:default }
+#fault-editor dialog { margin:auto; padding:1.2rem; width:min(38rem,95vw); max-height:90dvh; color:var(--ui-text); background:var(--ui-surface,#fff); overflow:auto; overflow-wrap:anywhere }
+#fault-editor dialog::backdrop { background:rgba(9,18,33,.52) }
+#ft-options,#ft-sources { overflow:auto; max-height:27dvh; margin-top:.5rem }
+#ft-options button,#ft-sources li,#ft-kept { display:block; font-size:.88rem; width:100%; text-align:left; padding:.6rem; border-bottom:1px solid var(--ui-border) }
+#ft-options button:hover,#ft-options button:focus-visible,#ft-kept { background:var(--ui-surface-2) }
+#ft-notice,#ft-warning { color:var(--ui-bad); font-size:.85rem }
+.ft-grip { display:grid; place-items:center; width:32px; height:36px; border-radius:6px; touch-action:none; user-select:none; cursor:grab; color:var(--ui-muted) }
+.ft-grip:hover,.ft-grip:focus-visible { background:var(--ui-surface-2); color:var(--ui-text) }
+.ft-grip:active { cursor:grabbing }
+#fault-editor .ft-result { box-shadow:inset 3px 0 var(--ui-good,#168353); background:color-mix(in srgb,var(--ui-good,#168353) 12%,transparent) }
+#fault-editor .ft-dragging { opacity:.45 }
+#fault-editor .ft-drop > .fc-node__row { outline:2px solid var(--ui-accent,#3986dc); background:color-mix(in srgb,var(--ui-accent,#3986dc) 16%,var(--ui-surface)) }
+.ft-ghost { position:fixed; z-index:9999; top:0; left:0; pointer-events:none; padding:.45rem .75rem; border-radius:8px; background:var(--ui-text); color:var(--ui-surface); max-width:min(86vw,32rem); font-size:.85rem; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+#ft-moving { max-height:25vh; overflow:auto }
+@media(pointer:coarse) { .ft-grip { width:44px; height:44px } }
+@media(max-width:640px) {
+    #fault-editor .ft-tools { padding:.55rem; gap:.35rem; position:static }
+    #fault-editor .fc-node__body { margin-left:.25rem; padding-left:.3rem }
+    #fault-editor .fc-node__actions { margin-left:0 }
+    #fault-editor .fc-code { flex-direction:row; padding-left:.65rem; gap:.4rem }
+    #fault-editor .fc-code::before { width:.7rem; left:-.3rem }
+    #fault-editor .ft-open { flex-basis:calc(100% - 85px); flex-direction:column; gap:.2rem }
+    #fault-editor .fc-code__code { max-width:100% }
+    #fault-editor dialog .grid { grid-template-columns:1fr }
+}

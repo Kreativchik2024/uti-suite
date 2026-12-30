@@ -1,0 +1,323 @@
+/* ============================================================
+   Тема «Зимняя сказка» — сайт учёта как морозная новогодняя ночь:
+   глубокое синее небо со звёздами, иней на карточках, гирлянда
+   огоньков под верхней панелью, зимние иллюстрации,
+   и падающий снег (public/js/winter-skin.js).
+   Палитра праздничная: снежно-белый текст, красный акцент,
+   золото в деталях, ёлочно-зелёный — «готово».
+
+   Только оформление: разметка и логика не меняются.
+   Общая часть — themes/base.css; здесь палитра, фон и детали.
+   ============================================================ */
+
+html[data-ui-theme="winter"] {
+    --ui-bg:            #0a1430;
+    --ui-surface:       rgba(18, 31, 66, 0.90);
+    --ui-surface-2:     rgba(24, 40, 82, 0.92);
+    --ui-surface-hover: rgba(130, 180, 255, 0.10);
+    --ui-border:        rgba(150, 200, 255, 0.20);
+    --ui-border-strong: rgba(185, 218, 255, 0.42);
+    --ui-text:          #eaf2ff;
+    --ui-text-2:        #c6d6f5;
+    --ui-muted:         #93a9d2;
+    --ui-faint:         #9eafd0;
+
+    --ui-accent:        #f0b429;
+    --ui-accent-hover:  #ffc94d;
+    --ui-accent-soft:   rgba(240, 180, 41, 0.16);
+    --ui-accent-text:   #ffd27a;
+    --ui-ring:          rgba(240, 180, 41, 0.40);
+
+    --ui-good:          #3fd27f;
+    --ui-good-soft:     rgba(63, 210, 127, 0.14);
+    --ui-bad:           #ff6b4a;
+    --ui-bad-soft:      rgba(255, 107, 74, 0.15);
+    --ui-warn:         #ffb86b;
+    --ui-warn-soft:    rgba(255, 184, 107, 0.14);
+    --ui-warn-border:  rgba(255, 184, 107, 0.35);
+    --ui-focus:        #ffd27a;
+
+    --ui-radius:        16px;
+    --ui-radius-sm:     12px;
+    --ui-shadow-sm:     0 2px 8px -2px rgba(0, 0, 0, 0.6);
+    --ui-shadow:        0 10px 30px -12px rgba(0, 0, 0, 0.8);
+    --ui-shadow-lg:     0 24px 60px -18px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(150, 200, 255, 0.12);
+
+    --sk-radius:      14px;
+    --sk-on-accent:   #1a1200;
+    --sk-btn:         #f0b429;
+    --sk-btn-hover:   #ffc94d;
+    --sk-btn-edge:    rgba(255, 255, 255, 0.28);
+    --sk-nav:         rgba(9, 18, 44, 0.82);
+    --sk-line:        rgba(150, 200, 255, 0.22);
+    --sk-card-edge:   rgba(255, 255, 255, 0.10);
+    --sk-tile:        linear-gradient(160deg, rgba(226, 59, 75, 0.22), rgba(242, 193, 78, 0.12));
+    --sk-tile-edge:   rgba(242, 193, 78, 0.55);
+    --sk-tile-icon:   #f2c14e;
+    --sk-gray-200:    rgba(150, 200, 255, 0.12);
+    --sk-gray-300:    rgba(150, 200, 255, 0.18);
+    --sk-panel:       rgba(16, 28, 60, 0.60);
+    --sk-disabled:    rgba(30, 44, 80, 0.60);
+    --sk-popup:       #0e1b3e;
+    --sk-shade:       rgba(5, 10, 26, 0.74);
+    --sk-scroll:      #3a5590;
+    --sk-auth-brand:  linear-gradient(90deg, #06132be8, #07152cb3 65%, transparent);
+    --sk-veil:        linear-gradient(180deg, #06162ecc, #0a193b63 52%, #0310293d);
+
+    --winter-gold:  #f2c14e;
+    --sk-photo-under: #0a193b;
+}
+
+/* ---------- Ночное небо со звёздами ---------- */
+html[data-ui-theme="winter"] body {
+    color: var(--ui-text-2) !important;
+    background-color: var(--ui-bg) !important;
+    background-image:
+        url("../../img/newyear/village.svg"),
+        radial-gradient(ellipse 120% 80% at 50% -10%, #1b2f66 0%, rgba(27, 47, 102, 0) 60%),
+        radial-gradient(ellipse 90% 60% at 85% 8%, rgba(242, 193, 78, 0.10) 0%, rgba(242, 193, 78, 0) 55%),
+        linear-gradient(180deg, #0c1838 0%, #0a1430 45%, #070f26 100%);
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+}
+/* звёздное мерцание — поверх фона, клики проходят насквозь */
+html[data-ui-theme="winter"] body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image:
+        radial-gradient(1.4px 1.4px at 12% 18%, #ffffff 50%, transparent 52%),
+        radial-gradient(1.2px 1.2px at 28% 42%, #dbe8ff 50%, transparent 52%),
+        radial-gradient(1.6px 1.6px at 46% 12%, #ffffff 50%, transparent 52%),
+        radial-gradient(1px 1px at 63% 33%, #cfe0ff 50%, transparent 52%),
+        radial-gradient(1.5px 1.5px at 78% 20%, #ffffff 50%, transparent 52%),
+        radial-gradient(1.2px 1.2px at 88% 46%, #e6f0ff 50%, transparent 52%),
+        radial-gradient(1px 1px at 8% 60%, #cfe0ff 50%, transparent 52%),
+        radial-gradient(1.3px 1.3px at 36% 68%, #ffffff 50%, transparent 52%),
+        radial-gradient(1px 1px at 70% 72%, #dbe8ff 50%, transparent 52%);
+    animation: winter-twinkle 4.5s ease-in-out infinite;
+}
+@keyframes winter-twinkle { 0%, 100% { opacity: .85; } 50% { opacity: .45; } }
+
+/* полосы прокрутки */
+html[data-ui-theme="winter"] ::-webkit-scrollbar { width: 12px; height: 12px; }
+html[data-ui-theme="winter"] ::-webkit-scrollbar-track { background: #0a1430; }
+html[data-ui-theme="winter"] ::-webkit-scrollbar-thumb { background: #2b447d; border: 3px solid #0a1430; border-radius: 8px; }
+html[data-ui-theme="winter"] ::-webkit-scrollbar-thumb:hover { background: #3a5590; }
+
+html[data-ui-theme="winter"] ::selection { background: rgba(226, 59, 75, 0.45); color: #fff; }
+
+/* ---------- Жёстко заданные тёмные тексты — в снежно-белый ---------- */
+html[data-ui-theme="winter"] :is(.text-black, .text-gray-900, .text-gray-800, .text-slate-900, .text-slate-800) { color: var(--ui-text) !important; }
+html[data-ui-theme="winter"] :is(.text-gray-700, .text-gray-600, .text-slate-700, .text-slate-600) { color: var(--ui-text-2) !important; }
+html[data-ui-theme="winter"] :is(.text-gray-500, .text-gray-400, .text-slate-500, .text-slate-400) { color: var(--ui-muted) !important; }
+html[data-ui-theme="winter"] :is(.text-gray-300, .text-slate-300) { color: var(--ui-faint) !important; }
+
+/* ---------- Верхняя панель: матовое стекло + гирлянда огоньков ---------- */
+html[data-ui-theme="winter"] .ui-nav {
+    position: relative;
+    background: var(--sk-nav);
+    backdrop-filter: blur(10px) saturate(1.2);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+    border-bottom: 1px solid var(--sk-line);
+    box-shadow: 0 8px 28px -12px rgba(0, 0, 0, 0.9);
+}
+html[data-ui-theme="winter"] .winter-lights {
+    display: flex; position: absolute; inset: 100% 0 auto; height: 36px;
+    pointer-events: none; background: url("../../img/newyear/lights.svg") left top repeat-x;
+    opacity: var(--winter-brightness);
+}
+.winter-lights i {
+    flex: 1; position: relative; color: #ffce63; top: 4px;
+}
+.winter-lights i:nth-child(8n+2), .winter-lights i:nth-child(8n+7) { top: 9px; color: #ff5269; }
+.winter-lights i:nth-child(8n+3), .winter-lights i:nth-child(8n+6) { top: 13px; color: #71dfff; }
+.winter-lights i:nth-child(8n+4), .winter-lights i:nth-child(8n+5) { top: 15px; }
+.winter-lights i:nth-child(8n+4) { color: #55ffc1; }
+.winter-lights i:nth-child(8n+7) { color: #d3a1ff; }
+.winter-lights i::before, .winter-lights i::after {
+    content: ""; position: absolute; left: 50%; translate: -50% 0;
+}
+.winter-lights i::before { width: 6px; height: 6px; background: #102139; top: -1px; border-radius: 2px; }
+.winter-lights i::after {
+    top: 4px; width: 8px; height: 11px; border-radius: 45% 45% 55% 55%; background: currentColor;
+    box-shadow: inset 1px 2px 3px #fff, 0 0 5px currentColor, 0 0 12px 3px currentColor;
+    animation: var(--bulb, none) var(--winter-period) ease-in-out infinite;
+    animation-delay: calc(-1 * var(--winter-period) * var(--offset, 0));
+}
+[data-winter-lights="wave"] .winter-lights i { --bulb: winter-wave; --offset: calc(1 - var(--step)); }
+[data-winter-lights="sparkle"] .winter-lights i { --bulb: winter-sparkle; --offset: var(--phase); }
+[data-winter-lights="alternate"] .winter-lights i { --bulb: winter-pulse; }
+[data-winter-lights="alternate"] .winter-lights i:nth-child(even) { --offset: .5; }
+[data-winter-lights="breathe"] .winter-lights i { --bulb: winter-pulse; }
+[data-winter-lights="rainbow"] .winter-lights i { --bulb: winter-rainbow; --offset: var(--step); color: #ff5366; }
+html[data-winter-lights="off"] .winter-lights { display: none; }
+@keyframes winter-wave { 0%, 100% { opacity: 1; } 35%, 65% { opacity: .18; } }
+@keyframes winter-sparkle { 0%, 45%, 100% { opacity: .24; } 10%, 70% { opacity: 1; } 77% { opacity: .55; } }
+@keyframes winter-pulse { 50% { opacity: .18; } }
+@keyframes winter-rainbow { to { filter: hue-rotate(360deg); } }
+html[data-ui-theme="winter"] .auth__card {
+    position: relative; padding-top: 3rem; border-radius: 24px;
+    background: linear-gradient(150deg, #192e50ed, #081831f5);
+    border: 1px solid #ffe4a875; backdrop-filter: blur(14px);
+}
+html[data-ui-theme="winter"] .auth__card .winter-lights { top: 0; left: 12px; right: 12px; }
+html[data-ui-theme="winter"] .auth__brand { border: none; text-shadow: 0 2px 6px #031330; }
+html[data-ui-theme="winter"] .auth__brand::after { background: none; }
+html[data-ui-theme="winter"] .auth__lead { color: #e2edff; }
+html[data-ui-theme="winter"] .auth__feature-icon { color: #ffda87; background: #102744b8; }
+html[data-ui-theme="winter"] .auth button[type="submit"] {
+    background: linear-gradient(115deg, #ffe09a, #ffb84e) !important;
+    color: #251509 !important; box-shadow: 0 4px 20px #f4a73933;
+}
+html[data-ui-theme="winter"] .auth button[type="submit"]:hover { background: #ffe09a !important; }
+html[data-ui-theme="winter"] .ui-legal { background: #091932e8; border-radius: 20px; }
+html[data-ui-theme="winter"] .ui-consent__card { background: #0c1e39fa !important; }
+html[data-ui-theme="winter"] .ui-consent { backdrop-filter: none; background: #0412274d; }
+html[data-ui-theme="winter"] .ui-page-header { padding-top: 1.6rem; }
+
+/* Иней остаётся на кромках, центр поля и системные значки свободны. */
+html[data-ui-theme="winter"][data-winter-frost] {
+    --ui-field-border: #8ed3f0;
+    --winter-ice: url("../../img/newyear/frost.svg");
+}
+html[data-winter-frost] :is(input:not([type]), input:is([type="text"], [type="email"], [type="password"], [type="number"], [type="search"], [type="tel"], [type="url"], [type="date"], [type="time"]), textarea):not(:disabled) {
+    background-image: var(--winter-ice), linear-gradient(#71ccff42, #13305033 48%, #57b2ee30) !important;
+    background-size: 154px min(100%, 46px), 100% 100% !important;
+    background-position: left top !important;
+    background-repeat: repeat-x !important;
+}
+html[data-winter-frost] :is(input:not([type="checkbox"],[type="radio"],[type="range"],[type="file"],[type="button"],[type="submit"]), textarea, select):not(:focus,:disabled,[aria-invalid="true"]) {
+    box-shadow: inset 0 0 11px #a5eaff52, inset 0 1px 2px #e3fbff91, 0 0 6px #56cfff38;
+}
+html[data-winter-frost] :is(td, th) {
+    text-shadow: 0 -1px 0 #e0fbff59, 0 1px 1px #031931, 0 0 6px #60d3ff80;
+}
+html[data-ui-theme="winter"][data-winter-frost] table thead th {
+    color: #d6f7ff;
+    background-image: var(--winter-ice), linear-gradient(#2675aa73, #13375591);
+    background-size: 140px 100%, 100% 100%;
+    box-shadow: inset 0 1px #defbff99, inset 0 -1px #99e5ff66;
+}
+html[data-winter-frost] table tbody td { border-bottom-color: #9ce1ff42; }
+html[data-winter-frost] table tbody tr:hover td { background-image: linear-gradient(#82dfff20, #82dfff08); }
+
+/* Управление зимней сценой */
+.winter-controls[hidden], #winter-panel[hidden] { display: none; }
+.winter-controls {
+    position: fixed; z-index: 42; left: 14px; bottom: max(14px, env(safe-area-inset-bottom));
+    color: #e7f6ff; font: 500 14px/1.45 system-ui, sans-serif;
+}
+.winter-controls button { cursor: pointer; color: inherit; }
+.winter-controls .winter-toggle {
+    display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border-radius: 50%;
+    background: linear-gradient(140deg, #25547aef, #081830f5); border: 1px solid #aff1ffb3;
+    font: 27px/1 "Segoe UI Symbol", sans-serif; box-shadow: 0 4px 18px #01102966, inset 0 0 10px #8eefff4d;
+}
+.winter-controls .winter-toggle:hover, .winter-controls button:focus-visible { color: #ffdb85; }
+#winter-panel {
+    position: absolute; bottom: 56px; left: 0; padding: 18px; width: min(310px, 100vw - 28px);
+    max-height: calc(100dvh - 100px); overflow: auto; border-radius: 20px;
+    background: linear-gradient(155deg, #173555fa, #09182bfc); border: 1px solid #96dcff85;
+    box-shadow: 0 10px 40px #020b20aa, inset 0 1px #caf3ff61;
+}
+#winter-panel header, #winter-panel label { display: flex; align-items: center; gap: 8px; }
+#winter-panel header { justify-content: space-between; color: #ffde98; font-size: 17px; }
+#winter-panel header button { font-size: 24px; width: 30px; }
+#winter-panel label { flex-wrap: wrap; margin-top: 14px; }
+#winter-panel label span { margin-left: auto; color: #a7eaff; }
+#winter-panel :is(select, input[type="range"]) { width: 100%; }
+#winter-panel select { border-radius: 10px; padding: 8px 12px; }
+#winter-panel input { accent-color: #ffcf70; }
+#winter-panel :disabled { opacity: .5; }
+#winter-panel .winter-reset { margin-top: 18px; color: #b4eaff; text-decoration: underline; }
+html[data-ui-theme="winter"] body:has(.ui-consent--bar) .winter-controls {
+    top: 10px; bottom: auto; z-index: 101; left: auto; right: 68px;
+}
+body:has(.ui-consent--bar) #winter-panel { left: auto; right: -54px; top: 56px; bottom: auto; }
+
+html[data-ui-theme="winter"] .ui-brand__name { letter-spacing: .04em; color: var(--ui-text); text-shadow: 0 0 10px rgba(130, 180, 255, 0.35); }
+html[data-ui-theme="winter"] .ui-navlink--active,
+html[data-ui-theme="winter"] .ui-navlink--active:hover { box-shadow: inset 0 -2px 0 var(--ui-accent); color: var(--ui-text); }
+html[data-ui-theme="winter"] .ui-navlink:hover { color: var(--ui-text); background: var(--ui-surface-hover); }
+
+/* ---------- Карточки — ледяное стекло со снежной шапкой ---------- */
+html[data-ui-theme="winter"] .ui-card {
+    position: relative;
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    box-shadow: inset 0 1px 0 var(--sk-card-edge), 0 14px 38px -18px rgba(0, 0, 0, 0.8);
+}
+/* тонкая снежная кромка сверху карточки */
+html[data-ui-theme="winter"] .ui-card::before {
+    content: ""; position: absolute; left: 10%; right: 10%; top: -1px; height: 2px; border-radius: 2px; pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+}
+html[data-ui-theme="winter"] .ui-card--hover:hover {
+    border-color: var(--ui-border-strong);
+    box-shadow: inset 0 1px 0 var(--sk-card-edge), 0 18px 46px -16px rgba(0, 0, 0, 0.85), 0 0 24px -8px rgba(130, 180, 255, 0.4);
+}
+
+/* ---------- Кнопки ---------- */
+html[data-ui-theme="winter"] .ui-btn--primary { box-shadow: 0 1px 0 var(--sk-btn-edge) inset, 0 6px 16px -6px rgba(240, 180, 41, 0.6); }
+html[data-ui-theme="winter"] .ui-btn--primary:hover { box-shadow: 0 1px 0 var(--sk-btn-edge) inset, 0 8px 22px -6px rgba(240, 81, 95, 0.8); }
+
+/* ---------- Плитки-иконки у заголовков — золотой огонёк ---------- */
+html[data-ui-theme="winter"] .ui-icon-tile svg { filter: drop-shadow(0 0 5px rgba(242, 193, 78, 0.5)); }
+
+/* ---------- Заголовки ---------- */
+html[data-ui-theme="winter"] .ui-page-header h1,
+html[data-ui-theme="winter"] .auth__headline { color: var(--ui-text) !important; text-shadow: 0 0 14px rgba(130, 180, 255, 0.3); }
+
+/* ---------- Таблицы ---------- */
+html[data-ui-theme="winter"] .ui-table thead th { color: var(--winter-gold); border-bottom: 1px solid var(--ui-border-strong); }
+html[data-ui-theme="winter"] .ui-table tbody td { border-bottom: 1px solid var(--ui-border); }
+html[data-ui-theme="winter"] .ui-table tbody tr:hover { background: var(--ui-surface-hover); box-shadow: inset 3px 0 0 var(--ui-accent); }
+
+/* ---------- Меню ---------- */
+html[data-ui-theme="winter"] .ui-menu { border: 1px solid var(--ui-border-strong); box-shadow: var(--ui-shadow-lg); }
+html[data-ui-theme="winter"] .ui-menu__item--active { color: var(--winter-gold); }
+
+/* ---------- Поля ввода ---------- */
+html[data-ui-theme="winter"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), select, textarea) {
+    background-color: rgba(10, 20, 48, 0.75) !important; color: var(--ui-text) !important; border-color: var(--ui-field-border) !important;
+}
+html[data-ui-theme="winter"] :is(input, textarea)::placeholder { color: var(--ui-faint) !important; opacity: 1; }
+html[data-ui-theme="winter"] :is(input[type="checkbox"], input[type="radio"], input[type="range"], progress) { accent-color: var(--ui-accent); }
+
+/* картинки в шапке — лёгкий морозный оттенок */
+html[data-ui-theme="winter"] .ui-brand__logo,
+html[data-ui-theme="winter"] .auth__logo { box-shadow: 0 0 0 1px var(--ui-border-strong), 0 0 16px -4px rgba(130, 180, 255, 0.4); }
+
+/* ---------- Кнопка чата ---------- */
+html[data-ui-theme="winter"] .ui-chat__fab { box-shadow: 0 10px 26px -6px rgba(0, 0, 0, 0.85), 0 0 18px -4px rgba(226, 59, 75, 0.6); }
+
+html[data-ui-theme="winter"] #winter-snow {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: -1;
+}
+html[data-ui-theme="winter"] .ui-skin-bg > i[style*="01-village"] { background-position: 30% center; }
+html[data-ui-theme="winter"] .ui-skin-bg > i[style*="04-fox"] { background-position: 38% bottom; }
+html[data-ui-theme="winter"] .ui-skin-bg > i[style*="06-workshop"] { background-position: 65% bottom; }
+@media (max-width: 700px) {
+    html[data-ui-theme="winter"] body:has(.auth) .ui-skin-bg {
+        height: 45svh;
+        mask-image: linear-gradient(black 58%, transparent);
+    }
+    html[data-ui-theme="winter"] body:has(.auth) {
+        background: #081831 !important;
+        --sk-veil: linear-gradient(#071c3a55, transparent);
+    }
+    html[data-ui-theme="winter"] .auth__main {
+        justify-content: flex-start; padding: 28svh 14px 20px;
+    }
+    html[data-ui-theme="winter"] .auth__card { padding: 40px 20px 24px; }
+    html[data-ui-theme="winter"] .auth__mobile-brand { margin-bottom: 16px; }
+    html[data-ui-theme="winter"] .auth__card .flex:has(> label[for="password"]) { gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html[data-ui-theme="winter"] body::before,
+    html[data-ui-theme="winter"] .winter-lights i::after { animation: none; }
+    html[data-ui-theme="winter"] .ui-skin-bg > i { transition: none; }
+}

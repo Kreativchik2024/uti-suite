@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" fill="none">
+  <g stroke="#8fd4bd" stroke-width="1.5" opacity=".45">
+    <path d="M60 540 360 370l300 170-300 170L60 540Z"/>
+    <path d="m110 540 250-142 250 142-250 142-250-142Z"/>
+    <path d="M160 540 360 430l200 110-200 110-200-110Z"/>
+    <path d="M360 370v340M60 540l600 0M160 455l400 230M560 455 160 685" opacity=".35"/>
+  </g>
+  <g stroke="#b8ead8" stroke-width="3" stroke-linejoin="round">
+    <path d="m210 340 150-86 150 86v174l-150 86-150-86V340Z" fill="#174c46" fill-opacity=".76"/>
+    <path d="m210 340 150 86 150-86M360 426v174"/>
+    <path d="m270 305 150-86 90 52-150 86-90-52Z" fill="#1d5c53" fill-opacity=".8"/>
+    <path d="m360 357 150-86v74l-150 86v-74Z" fill="#123936" fill-opacity=".85"/>
+    <path d="m270 305 90 52 150-86"/>
+  </g>
+  <g stroke="#e8b36b" stroke-width="3" stroke-linecap="round">
+    <path d="M360 219v-70M510 271l58-34M210 340l-66-38M510 445l58 34M210 514l-66 38"/>
+    <circle cx="360" cy="136" r="12" fill="#e8b36b"/>
+    <circle cx="580" cy="230" r="8"/>
+    <circle cx="132" cy="296" r="8"/>
+    <circle cx="580" cy="486" r="8"/>
+    <circle cx="132" cy="558" r="8"/>
+  </g>
+  <g fill="#b8ead8">
+    <circle cx="300" cy="390" r="5"/><circle cx="420" cy="390" r="5"/>
+    <circle cx="300" cy="470" r="5"/><circle cx="420" cy="470" r="5"/>
+  </g>
+  <g stroke="#b8ead8" stroke-width="2" opacity=".8">
+    <path d="M300 390h45v80h75M420 390h-40v45h-80v35"/>
+    <path d="M276 540h168M310 560h100" opacity=".55"/>
+  </g>
+  <g fill="#d8eee5" font-family="Consolas,monospace" font-size="16" letter-spacing="3" opacity=".85">
+    <text x="86" y="112">UTI / ASSEMBLY</text>
+    <text x="492" y="650">QC · 100%</text>
+  </g>
+</svg>

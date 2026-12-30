@@ -1,0 +1,224 @@
+/* ============================================================
+   Тема «Новый год» — сайт учёта как морозная новогодняя ночь:
+   глубокое синее небо со звёздами, иней на карточках, гирлянда
+   огоньков под верхней панелью, по краям — снеговики на сугробе,
+   и падающий снег (public/js/newyear-skin.js).
+   Палитра праздничная: снежно-белый текст, красный акцент,
+   золото в деталях, ёлочно-зелёный — «готово».
+
+   Только оформление: разметка и логика не меняются.
+   Общая часть — themes/base.css; здесь палитра, фон и детали.
+   ============================================================ */
+
+html[data-ui-theme="newyear"] {
+    --ui-bg:            #0a1430;
+    --ui-surface:       rgba(18, 31, 66, 0.90);
+    --ui-surface-2:     rgba(24, 40, 82, 0.92);
+    --ui-surface-hover: rgba(130, 180, 255, 0.10);
+    --ui-border:        rgba(150, 200, 255, 0.20);
+    --ui-border-strong: rgba(185, 218, 255, 0.42);
+    --ui-text:          #eaf2ff;
+    --ui-text-2:        #c6d6f5;
+    --ui-muted:         #93a9d2;
+    --ui-faint:         #64789e;
+
+    --ui-accent:        #f0b429;
+    --ui-accent-hover:  #ffc94d;
+    --ui-accent-soft:   rgba(240, 180, 41, 0.16);
+    --ui-accent-text:   #ffd27a;
+    --ui-ring:          rgba(240, 180, 41, 0.40);
+
+    --ui-good:          #3fd27f;
+    --ui-good-soft:     rgba(63, 210, 127, 0.14);
+    --ui-bad:           #ff6b4a;
+    --ui-bad-soft:      rgba(255, 107, 74, 0.15);
+    --ui-warn:         #ffb86b;
+    --ui-warn-soft:    rgba(255, 184, 107, 0.14);
+    --ui-warn-border:  rgba(255, 184, 107, 0.35);
+    --ui-focus:        #ffd27a;
+
+    --ui-radius:        16px;
+    --ui-radius-sm:     12px;
+    --ui-shadow-sm:     0 2px 8px -2px rgba(0, 0, 0, 0.6);
+    --ui-shadow:        0 10px 30px -12px rgba(0, 0, 0, 0.8);
+    --ui-shadow-lg:     0 24px 60px -18px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(150, 200, 255, 0.12);
+
+    --sk-radius:      14px;
+    --sk-on-accent:   #1a1200;
+    --sk-btn:         #f0b429;
+    --sk-btn-hover:   #ffc94d;
+    --sk-btn-edge:    rgba(255, 255, 255, 0.28);
+    --sk-nav:         rgba(9, 18, 44, 0.82);
+    --sk-line:        rgba(150, 200, 255, 0.22);
+    --sk-card-edge:   rgba(255, 255, 255, 0.10);
+    --sk-tile:        linear-gradient(160deg, rgba(226, 59, 75, 0.22), rgba(242, 193, 78, 0.12));
+    --sk-tile-edge:   rgba(242, 193, 78, 0.55);
+    --sk-tile-icon:   #f2c14e;
+    --sk-gray-200:    rgba(150, 200, 255, 0.12);
+    --sk-gray-300:    rgba(150, 200, 255, 0.18);
+    --sk-panel:       rgba(16, 28, 60, 0.60);
+    --sk-disabled:    rgba(30, 44, 80, 0.60);
+    --sk-popup:       #0e1b3e;
+    --sk-shade:       rgba(5, 10, 26, 0.74);
+    --sk-scroll:      #3a5590;
+    --sk-auth-brand:  #0a1430;
+    --sk-veil:        rgba(8, 16, 40, 0.62);
+
+    --ny-gold:  #f2c14e;
+    --ny-green: #2fae6b;
+}
+
+/* ---------- Ночное небо со звёздами ---------- */
+html[data-ui-theme="newyear"] body {
+    color: var(--ui-text-2) !important;
+    background-color: var(--ui-bg) !important;
+    background-image:
+        radial-gradient(ellipse 120% 80% at 50% -10%, #1b2f66 0%, rgba(27, 47, 102, 0) 60%),
+        radial-gradient(ellipse 90% 60% at 85% 8%, rgba(242, 193, 78, 0.10) 0%, rgba(242, 193, 78, 0) 55%),
+        linear-gradient(180deg, #0c1838 0%, #0a1430 45%, #070f26 100%);
+    background-attachment: fixed;
+}
+/* звёздное мерцание — поверх фона, клики проходят насквозь */
+html[data-ui-theme="newyear"] body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image:
+        radial-gradient(1.4px 1.4px at 12% 18%, #ffffff 50%, transparent 52%),
+        radial-gradient(1.2px 1.2px at 28% 42%, #dbe8ff 50%, transparent 52%),
+        radial-gradient(1.6px 1.6px at 46% 12%, #ffffff 50%, transparent 52%),
+        radial-gradient(1px 1px at 63% 33%, #cfe0ff 50%, transparent 52%),
+        radial-gradient(1.5px 1.5px at 78% 20%, #ffffff 50%, transparent 52%),
+        radial-gradient(1.2px 1.2px at 88% 46%, #e6f0ff 50%, transparent 52%),
+        radial-gradient(1px 1px at 8% 60%, #cfe0ff 50%, transparent 52%),
+        radial-gradient(1.3px 1.3px at 36% 68%, #ffffff 50%, transparent 52%),
+        radial-gradient(1px 1px at 70% 72%, #dbe8ff 50%, transparent 52%);
+    animation: ny-twinkle 4.5s ease-in-out infinite;
+}
+@keyframes ny-twinkle { 0%, 100% { opacity: .85; } 50% { opacity: .45; } }
+
+/* полосы прокрутки */
+html[data-ui-theme="newyear"] ::-webkit-scrollbar { width: 12px; height: 12px; }
+html[data-ui-theme="newyear"] ::-webkit-scrollbar-track { background: #0a1430; }
+html[data-ui-theme="newyear"] ::-webkit-scrollbar-thumb { background: #2b447d; border: 3px solid #0a1430; border-radius: 8px; }
+html[data-ui-theme="newyear"] ::-webkit-scrollbar-thumb:hover { background: #3a5590; }
+
+html[data-ui-theme="newyear"] ::selection { background: rgba(226, 59, 75, 0.45); color: #fff; }
+
+/* ---------- Жёстко заданные тёмные тексты — в снежно-белый ---------- */
+html[data-ui-theme="newyear"] :is(.text-black, .text-gray-900, .text-gray-800, .text-slate-900, .text-slate-800) { color: var(--ui-text) !important; }
+html[data-ui-theme="newyear"] :is(.text-gray-700, .text-gray-600, .text-slate-700, .text-slate-600) { color: var(--ui-text-2) !important; }
+html[data-ui-theme="newyear"] :is(.text-gray-500, .text-gray-400, .text-slate-500, .text-slate-400) { color: var(--ui-muted) !important; }
+html[data-ui-theme="newyear"] :is(.text-gray-300, .text-slate-300) { color: var(--ui-faint) !important; }
+
+/* ---------- Верхняя панель: матовое стекло + гирлянда огоньков ---------- */
+html[data-ui-theme="newyear"] .ui-nav {
+    position: relative;
+    background: var(--sk-nav);
+    backdrop-filter: blur(10px) saturate(1.2);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+    border-bottom: 1px solid var(--sk-line);
+    box-shadow: 0 8px 28px -12px rgba(0, 0, 0, 0.9);
+}
+/* гирлянда: четыре цвета огоньков висят под панелью и мерцают */
+html[data-ui-theme="newyear"] .ui-nav::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 18px; z-index: 6; pointer-events: none;
+    background-image:
+        radial-gradient(circle 4px at 9px 11px,  #ff4d5e 62%, rgba(255, 77, 94, 0) 66%),
+        radial-gradient(circle 4px at 23px 11px, #ffd23f 62%, rgba(255, 210, 63, 0) 66%),
+        radial-gradient(circle 4px at 37px 11px, #44d17a 62%, rgba(68, 209, 122, 0) 66%),
+        radial-gradient(circle 4px at 51px 11px, #5aa9ff 62%, rgba(90, 169, 255, 0) 66%);
+    background-size: 56px 100%;
+    background-repeat: repeat-x;
+    filter: drop-shadow(0 0 5px rgba(255, 220, 160, 0.55));
+    animation: ny-garland 2.4s steps(1) infinite;
+}
+@keyframes ny-garland { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+
+html[data-ui-theme="newyear"] .ui-brand__name { letter-spacing: .04em; color: var(--ui-text); text-shadow: 0 0 10px rgba(130, 180, 255, 0.35); }
+html[data-ui-theme="newyear"] .ui-navlink--active,
+html[data-ui-theme="newyear"] .ui-navlink--active:hover { box-shadow: inset 0 -2px 0 var(--ui-accent); color: var(--ui-text); }
+html[data-ui-theme="newyear"] .ui-navlink:hover { color: var(--ui-text); background: var(--ui-surface-hover); }
+
+/* ---------- Карточки — ледяное стекло со снежной шапкой ---------- */
+html[data-ui-theme="newyear"] .ui-card {
+    position: relative;
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    box-shadow: inset 0 1px 0 var(--sk-card-edge), 0 14px 38px -18px rgba(0, 0, 0, 0.8);
+}
+/* тонкая снежная кромка сверху карточки */
+html[data-ui-theme="newyear"] .ui-card::before {
+    content: ""; position: absolute; left: 10%; right: 10%; top: -1px; height: 2px; border-radius: 2px; pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+}
+html[data-ui-theme="newyear"] .ui-card--hover:hover {
+    border-color: var(--ui-border-strong);
+    box-shadow: inset 0 1px 0 var(--sk-card-edge), 0 18px 46px -16px rgba(0, 0, 0, 0.85), 0 0 24px -8px rgba(130, 180, 255, 0.4);
+}
+
+/* ---------- Кнопки ---------- */
+html[data-ui-theme="newyear"] .ui-btn--primary { box-shadow: 0 1px 0 var(--sk-btn-edge) inset, 0 6px 16px -6px rgba(240, 180, 41, 0.6); }
+html[data-ui-theme="newyear"] .ui-btn--primary:hover { box-shadow: 0 1px 0 var(--sk-btn-edge) inset, 0 8px 22px -6px rgba(240, 81, 95, 0.8); }
+
+/* ---------- Плитки-иконки у заголовков — золотой огонёк ---------- */
+html[data-ui-theme="newyear"] .ui-icon-tile svg { filter: drop-shadow(0 0 5px rgba(242, 193, 78, 0.5)); }
+
+/* ---------- Заголовки ---------- */
+html[data-ui-theme="newyear"] .ui-page-header h1,
+html[data-ui-theme="newyear"] .auth__headline { color: var(--ui-text) !important; text-shadow: 0 0 14px rgba(130, 180, 255, 0.3); }
+
+/* ---------- Таблицы ---------- */
+html[data-ui-theme="newyear"] .ui-table thead th { color: var(--ny-gold); border-bottom: 1px solid var(--ui-border-strong); }
+html[data-ui-theme="newyear"] .ui-table tbody td { border-bottom: 1px solid var(--ui-border); }
+html[data-ui-theme="newyear"] .ui-table tbody tr:hover { background: var(--ui-surface-hover); box-shadow: inset 3px 0 0 var(--ui-accent); }
+
+/* ---------- Меню ---------- */
+html[data-ui-theme="newyear"] .ui-menu { border: 1px solid var(--ui-border-strong); box-shadow: var(--ui-shadow-lg); }
+html[data-ui-theme="newyear"] .ui-menu__item--active { color: var(--ny-gold); }
+
+/* ---------- Поля ввода ---------- */
+html[data-ui-theme="newyear"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), select, textarea) {
+    background-color: rgba(10, 20, 48, 0.75) !important; color: var(--ui-text) !important; border-color: var(--ui-field-border) !important;
+}
+html[data-ui-theme="newyear"] :is(input, textarea)::placeholder { color: var(--ui-faint) !important; opacity: 1; }
+html[data-ui-theme="newyear"] :is(input[type="checkbox"], input[type="radio"], input[type="range"], progress) { accent-color: var(--ui-accent); }
+
+/* картинки в шапке — лёгкий морозный оттенок */
+html[data-ui-theme="newyear"] .ui-brand__logo,
+html[data-ui-theme="newyear"] .auth__logo { box-shadow: 0 0 0 1px var(--ui-border-strong), 0 0 16px -4px rgba(130, 180, 255, 0.4); }
+
+/* ---------- Кнопка чата ---------- */
+html[data-ui-theme="newyear"] .ui-chat__fab { box-shadow: 0 10px 26px -6px rgba(0, 0, 0, 0.85), 0 0 18px -4px rgba(226, 59, 75, 0.6); }
+
+/* ============================================================
+   Снег, сугроб и снеговики (DOM создаёт newyear-skin.js).
+   По умолчанию скрыты, показываются только в этой теме.
+   ============================================================ */
+#ny-snow, .ny-scene { display: none; }
+html[data-ui-theme="newyear"] #ny-snow {
+    display: block; position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: -1; pointer-events: none;   /* снег — под содержимым: поверх текста мешал читать */
+}
+html[data-ui-theme="newyear"] .ny-scene {
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; height: 128px;
+    z-index: -1; pointer-events: none; overflow: hidden;   /* под содержимым: снеговик закрывал подвал и кнопки */
+}
+.ny-scene .ny-drift { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 48px; display: block; }
+.ny-scene .ny-snowman { position: absolute; bottom: 20px; width: 92px; height: 108px; }
+.ny-scene .ny-snowman--l { left: 24px; animation: ny-bob 5s ease-in-out infinite; }
+.ny-scene .ny-snowman--r { right: 28px; width: 84px; height: 100px; animation: ny-bob 6s ease-in-out infinite .6s; }
+@keyframes ny-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+/* на узких экранах прячем снеговиков и сугроб, чтобы не мешали */
+@media (max-width: 900px) {
+    html[data-ui-theme="newyear"] .ny-scene { display: none; }
+}
+
+/* ---------- Кто отключил анимацию: без мерцания, снега и покачивания ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html[data-ui-theme="newyear"] body::before,
+    html[data-ui-theme="newyear"] .ui-nav::after { animation: none; }
+    html[data-ui-theme="newyear"] #ny-snow { display: none; }
+    .ny-scene .ny-snowman { animation: none; }
+}

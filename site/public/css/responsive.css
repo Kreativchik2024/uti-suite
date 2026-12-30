@@ -1,0 +1,270 @@
+/* ============================================================
+   Адаптивная вёрстка (мобильные < 768px) и отступы под
+   фиксированные элементы (панель «Онлайн», кнопка темы).
+
+   Подключается ПОСЛЕ dark-theme.css из layouts/app.blade.php и
+   guest.blade.php. Здесь только раскладка/размеры — цвета
+   тёмной темы не переопределяются.
+   ============================================================ */
+
+/* Alpine: скрыть до инициализации (нужно для мобильного меню) */
+[x-cloak] { display: none !important; }
+/* Атрибут hidden должен побеждать display-классы Tailwind (inline-flex, grid…) */
+[hidden] { display: none !important; }
+
+:root {
+    --online-bar-h: 40px;
+    --theme-size: 48px;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ---------- Отступ контенту под фиксированные элементы ---------- */
+.app-main {
+    /* место под кнопку чата в правом нижнем углу */
+    padding-bottom: calc(88px + var(--safe-bottom));
+}
+
+/* ---------- Кнопка смены темы ---------- */
+.theme-toggle {
+    position: fixed;
+    right: 16px;
+    bottom: calc(var(--online-bar-h) + 14px + var(--safe-bottom));
+    z-index: 60;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #4f46e5;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s;
+    touch-action: manipulation;
+}
+.theme-toggle:hover { transform: scale(1.08); }
+.theme-toggle:active { transform: scale(0.95); }
+/* На страницах без панели «Онлайн» (логин/регистрация) — ниже */
+.theme-toggle--guest { bottom: calc(16px + var(--safe-bottom)); }
+
+@media (min-width: 768px) {
+    :root { --theme-size: 48px; }
+    .theme-toggle {
+        right: 24px;
+        width: 48px;
+        height: 48px;
+    }
+}
+
+/* ---------- Панель «Онлайн» ---------- */
+.online-bar {
+    padding-bottom: var(--safe-bottom);
+}
+.online-bar .online-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    min-width: 0;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+.online-bar .online-list::-webkit-scrollbar { display: none; }
+.online-bar .online-list > * { flex: 0 0 auto; }
+@media (max-width: 639.98px) {
+    .online-bar .online-title { display: none; }
+}
+
+/* ---------- Таблицы: горизонтальный скролл без обрезки ---------- */
+.table-scroll {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+.table-scroll table { min-width: 100%; }
+
+/* ---------- Записи: одна таблица; на узком экране (< 768px) строки — карточками ---------- */
+.records-list__actions { display: none; }
+@media (max-width: 767.98px) {
+    .records-list.ui-card { background: transparent; border: 0; box-shadow: none; overflow: visible; }
+    .records-list .table-scroll { overflow: visible; }
+    .records-list table, .records-list tbody { display: block; }
+    .records-list thead { display: none; }
+    .records-list tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px 14px;
+        margin-bottom: 12px;
+        padding: 1rem;
+        border-radius: 14px;
+        background: var(--ui-surface);
+        border: 1px solid var(--ui-border);
+    }
+    .records-list tbody td { display: block; padding: 0; border: 0 !important; min-width: 0; text-align: left; font-size: 14px; line-height: 1.35; }
+    .records-list tbody td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 11px;
+        line-height: 1.2;
+        color: var(--ui-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        margin-bottom: 1px;
+    }
+    .records-list tbody td:not([data-label])::before { content: none; }
+    /* Шапка карточки: дата крупно слева, статус справа */
+    .records-list td[data-col="record_date"] { order: -2; font-size: 1rem; }
+    .records-list td[data-col="record_date"]::before,
+    .records-list td[data-col="status"]::before,
+    .records-list td[data-col="health_indicator"]::before { content: none; }
+    .records-list td[data-col="status"],
+    .records-list td[data-col="health_indicator"] { order: -1; justify-self: end; }
+    /* Длинное — во всю ширину; автор в карточке не нужен */
+    .records-list td[data-col="worker1"],
+    .records-list td[data-col="fault_code"],
+    .records-list td[data-col="_open"] { grid-column: 1 / -1; }
+    .records-list td[data-col="created_by"] { display: none; }
+    .records-list .records-list__arrow { display: none; }
+    .records-list .records-list__actions { display: flex; gap: .5rem; margin-top: .25rem; padding-top: .75rem; border-top: 1px solid var(--ui-border); }
+    .records-list td[data-col="_open"]:not(:has(.records-list__actions)) { display: none; }
+    /* Пустой список */
+    .records-list tbody td[colspan] { grid-column: 1 / -1; }
+}
+@media (min-width: 480px) and (max-width: 767.98px) {
+    .records-list tbody tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- Тап-зоны не меньше 44px ---------- */
+.tap-44 { min-height: 44px; }
+input.tap-44,
+select.tap-44,
+textarea.tap-44 { min-height: 44px; }
+a.tap-44,
+button.tap-44 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- Форма записи ---------- */
+.record-form-card { padding: 16px; }
+@media (min-width: 640px) {
+    .record-form-card { padding: 32px; }
+}
+
+.form-actions {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 12px;
+}
+.form-actions > * {
+    width: 100%;
+    justify-content: center;
+}
+@media (min-width: 640px) {
+    .form-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .form-actions > * { width: auto; }
+}
+
+/* ---------- PIN-модалка ---------- */
+.pin-modal-card {
+    width: 100%;
+    max-width: 22rem;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+}
+
+/* ---------- Главная: две колонки только на широких экранах ---------- */
+.dashboard-cols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+.dashboard-news {
+    flex: 1 1 600px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.dashboard-side {
+    flex: 0 0 320px;
+    width: 100%;
+    max-width: 320px;
+}
+@media (max-width: 1023.98px) {
+    .dashboard-news { flex: 1 1 100%; }
+    .dashboard-side { flex: 1 1 100%; max-width: 100%; order: -1; }
+}
+
+/* ---------- Обложки новостей ---------- */
+.news-cover {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background-color: #e5e7eb;
+}
+.news-cover--lg { height: 220px; }
+.news-thumb {
+    display: block;
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 6px;
+    background-color: #e5e7eb;
+}
+@media (min-width: 640px) {
+    .news-cover { height: 280px; }
+    .news-cover--lg { height: 400px; }
+    .news-thumb { height: 160px; }
+}
+html.dark .news-cover,
+html.dark .news-thumb { background-color: #1e293b; }
+
+/* ---------- Форма категорий прошивок ---------- */
+.firmware-cat-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+}
+@media (min-width: 640px) {
+    .firmware-cat-form { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .firmware-cat-form .cat-title { grid-column: span 2 / span 2; }
+}
+
+/* ---------- Мелочи раскладки ---------- */
+.page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.page-head > * { min-width: 0; }
+.stat-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+}
+.stat-card-head > h3 { min-width: 0; }
+
+/* ---------- Сенсорные экраны: кнопки и флажки не мельче 44px / 24px ----------
+   Мелкие кнопки (32–36px) и флажок 18px на телефоне трудно попасть пальцем. */
+@media (pointer: coarse) {
+    .ui-btn, .ui-btn--sm { min-height: 44px; height: auto; }
+    .ui-iconbtn, .ui-section-btn, .ui-chat__actions-reply { min-width: 44px; min-height: 44px; }
+    .ui-segment__item { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+    input[type="checkbox"], input[type="radio"] { width: 24px; height: 24px; }
+    .live-pill { min-height: 40px; }
+}

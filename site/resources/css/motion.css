@@ -1,0 +1,91 @@
+/* hallmark · motion layer · scope: microinteractions over the existing --ui-* system (no layout or palette change) */
+/* critique: a work tool, so motion is short (<= 420ms), confirms actions and never delays reading or clicking */
+
+/* ============================================================
+   «Жизнь» интерфейса: появление, отклик, переходы, индикатор загрузки.
+   JS — resources/js/motion.js. Только transform/opacity.
+   Цвета — только переменные --ui-*, поэтому работает во всех темах.
+   Подключён в начале app.css: стоит раньше остальных правил и
+   не перебивает их (утилиты Tailwind и темы сильнее).
+   ============================================================ */
+
+:root {
+    --motion-ease: cubic-bezier(.2, .8, .2, 1);
+    --motion-fast: .14s;
+    --motion-base: .22s;
+}
+
+/* ---------- Карточки ---------- */
+.ui-card--hover:hover { transform: translateY(-2px); }
+.ui-card--hover:active { transform: translateY(0); transition-duration: .06s; }
+
+/* ---------- Строки таблиц: тонкая полоса акцента у кликабельных ---------- */
+.ui-table tbody tr[onclick] td:first-child,
+.ui-table tbody tr[data-href] td:first-child {
+    transition: box-shadow var(--motion-fast) var(--motion-ease);
+}
+.ui-table tbody tr[onclick]:hover td:first-child,
+.ui-table tbody tr[data-href]:hover td:first-child {
+    box-shadow: inset 3px 0 0 var(--ui-accent);
+}
+
+/* ---------- Кнопки: нажатие и световое пятно от точки клика ---------- */
+.ui-btn { position: relative; isolation: isolate; }
+.ui-btn::after {
+    content: "";
+    position: absolute; inset: 0; z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--rx, 50%) var(--ry, 50%), currentColor 0, transparent 70%);
+    opacity: 0;
+}
+.ui-btn.is-rippling::after { animation: motion-ripple .5s var(--motion-ease); }
+@keyframes motion-ripple {
+    0%   { opacity: .22; }
+    100% { opacity: 0; }
+}
+
+/* ---------- Индикатор перехода по ссылке / отправки формы ---------- */
+.motion-progress {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+    height: 2px;
+    pointer-events: none;
+    background: var(--ui-accent);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    opacity: 0;
+}
+.motion-progress.is-on {
+    opacity: 1;
+    animation: motion-progress 8s cubic-bezier(.1, .7, .2, 1) forwards;
+}
+.motion-progress.is-done {
+    opacity: 0;
+    transform: scaleX(1);
+    transition: opacity .25s ease .1s, transform .15s ease;
+}
+@keyframes motion-progress {
+    0%   { transform: scaleX(0); }
+    10%  { transform: scaleX(.35); }
+    100% { transform: scaleX(.92); }
+}
+
+/* Кнопка отправленной формы: мягко «ждёт» ответа */
+.ui-btn[data-busy] { opacity: .7; cursor: progress; }
+
+/* ---------- Полоски выпуска на главной: вырастают при первой загрузке ---------- */
+[data-motion-intro] .dash-output__bar > span {
+    transform-origin: 0 50%;
+    animation: motion-grow .4s var(--motion-ease) both;
+}
+@keyframes motion-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Переход между страницами (View Transitions) убран: он удерживал старую страницу и добавлял задержку к каждому переходу */
+
+/* ---------- Уважение к настройке «меньше движения» ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .ui-card--hover:hover { transform: none; }
+    .ui-btn.is-rippling::after { animation: none; }
+    .motion-progress.is-on { animation: none; transform: scaleX(.6); }
+    [data-motion-intro] .dash-output__bar > span { animation: none; }
+}

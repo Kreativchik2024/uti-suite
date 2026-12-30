@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 48" preserveAspectRatio="none">
+  <defs>
+    <path id="fern" d="M0 0 32-19M4-2 7-13M7-4 11-16M11-7 14-18M15-9 18-20M18-11 21-19M22-13 25-20M26-15 28-20M4-2 14 0M8-5 19-3M12-7 23-6M17-10 27-9M22-13 31-13M25-15 33-16"/>
+    <linearGradient id="rime" x2="0" y2="1">
+      <stop stop-color="#f6ffff" stop-opacity=".85"/><stop offset="1" stop-color="#a7eaff" stop-opacity="0"/>
+    </linearGradient>
+    <g id="edge">
+      <path fill="url(#rime)" d="M0 0H168V8L153 5 146 12 134 5 122 9 109 4 100 8 89 6 79 11 67 5 57 7 53 5 45 9 37 6 33 10 26 6 17 10 11 6 0 11Z"/>
+      <g stroke="#d4f7ff" stroke-width=".85" stroke-linecap="round" fill="none">
+        <use href="#fern" transform="translate(0 1) scale(.8 -.8)"/>
+        <use href="#fern" transform="translate(14 0) scale(.48 -.48)"/>
+        <use href="#fern" transform="translate(64 0) scale(-.45 -.45)"/>
+        <use href="#fern" transform="translate(70 0) scale(.4 -.4)"/>
+        <use href="#fern" transform="translate(130 0) scale(-.42 -.42)"/>
+        <use href="#fern" transform="translate(146 0) scale(.57 -.57)"/>
+        <use href="#fern" transform="translate(167 0) scale(-.78 -.78)"/>
+      </g>
+    </g>
+  </defs>
+  <use href="#edge" opacity=".8"/>
+  <use href="#edge" transform="translate(168 48) scale(-1 -.76)" opacity=".55"/>
+</svg>

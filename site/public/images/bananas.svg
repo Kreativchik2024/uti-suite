@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 150">
+  <defs>
+    <linearGradient id="gold" x2=".3" y2="1">
+      <stop stop-color="#fff68a"/><stop offset=".62" stop-color="#ffdc22"/><stop offset="1" stop-color="#ff9b0a"/>
+    </linearGradient>
+    <g id="fruit" stroke="#432418" stroke-width="5" stroke-linejoin="round">
+      <path fill="url(#gold)" d="M119 28Q111 86 31 77L20 74 16 81 25 91C62 129 145 108 136 33L139 16 125 13Z"/>
+      <path fill="none" stroke="#fff9ad" stroke-width="6" stroke-linecap="round" d="M47 86Q104 95 120 51"/>
+      <path fill="#724125" d="M17 75l9 3-4 9-9-5zm107-61 16 2-2 7-16-3z"/>
+    </g>
+  </defs>
+  <use href="#fruit" transform="rotate(20 128 25) scale(.99)"/>
+  <use href="#fruit" transform="rotate(-20 128 25)"/>
+  <use href="#fruit" transform="translate(-4 5)"/>
+  <path fill="#fff3a4" stroke="#67361a" stroke-width="3" d="M36 21l5 13 13 4-13 5-5 13-5-13-13-5 13-4zm119 70 4 9 10 4-10 3-4 10-3-10-10-3 10-4z"/>
+</svg>

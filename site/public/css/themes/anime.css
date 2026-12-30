@@ -1,0 +1,319 @@
+/* ============================================================
+   Тема «Аниме» — полёты. Смена иллюстраций — skin-bg.js,
+   лепестки сакуры и искорки — anime-skin.js.
+   СВЕТЛАЯ тема (класс .dark не ставится).
+
+   Шрифт (OFL, лежит локально): M PLUS Rounded 1c.
+   Только оформление: разметка и логика не меняются.
+   Общая часть — themes/base.css; здесь палитра и детали.
+   ============================================================ */
+
+@font-face { font-family: 'M PLUS Rounded 1c'; font-style: normal; font-weight: 500; font-display: swap;
+    src: url("../../fonts/themes/m-plus-rounded-1c-500-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'M PLUS Rounded 1c'; font-style: normal; font-weight: 500; font-display: swap;
+    src: url("../../fonts/themes/m-plus-rounded-1c-500-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'M PLUS Rounded 1c'; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("../../fonts/themes/m-plus-rounded-1c-700-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'M PLUS Rounded 1c'; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("../../fonts/themes/m-plus-rounded-1c-700-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'M PLUS Rounded 1c'; font-style: normal; font-weight: 800; font-display: swap;
+    src: url("../../fonts/themes/m-plus-rounded-1c-800-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'M PLUS Rounded 1c'; font-style: normal; font-weight: 800; font-display: swap;
+    src: url("../../fonts/themes/m-plus-rounded-1c-800-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+html[data-ui-theme="anime"] {
+    color-scheme: light;
+
+    --ui-bg:            #e4efff;
+    --ui-surface:       rgba(255, 255, 255, .92);
+    --ui-surface-2:     #f6f7ff;
+    --ui-surface-hover: #eeedff;
+    --ui-border:        #566ab72e;
+    --ui-border-strong: #7881ba85;
+    --ui-text:          #202849;
+    --ui-text-2:        #3d496b;
+    --ui-muted:         #546184;
+    --ui-faint:         #687399;
+
+    --ui-accent:        #5752bc;
+    --ui-accent-hover:  #4439a0;
+    --ui-accent-soft:   #625cec16;
+    --ui-accent-text:   #49419f;
+    --ui-ring:          #6b63ee33;
+
+    --ui-good:          #13774f;
+    --ui-good-soft:     rgba(19, 119, 79, 0.12);
+    --ui-bad:           #c2264f;
+    --ui-bad-soft:      rgba(194, 38, 79, 0.10);
+    --ui-warn:         #a15c00;
+    --ui-warn-soft:    rgba(161, 92, 0, 0.10);
+    --ui-warn-border:  rgba(161, 92, 0, 0.35);
+    --ui-focus:        #6257c4;
+    --ui-field-border: #949fc3;
+    --ui-on-accent:    #ffffff;
+
+    --ui-radius:        22px;
+    --ui-radius-sm:     14px;
+    --ui-shadow-sm:     0 2px 6px #3242710e;
+    --ui-shadow:        0 10px 32px -12px #24356640;
+    --ui-shadow-lg:     0 24px 64px -18px #36477b52;
+
+    --sk-radius:      16px;
+    --sk-on-accent:   #ffffff;
+    --sk-btn:         linear-gradient(115deg, #425fc4, #7651be);
+    --sk-btn-hover:   linear-gradient(115deg, #324da7, #6440ab);
+    --sk-btn-edge:    rgba(255, 255, 255, 0.5);
+    --sk-nav:         rgba(255, 255, 255, .91);
+    --sk-line:        rgba(255, 255, 255, 0.8);
+    --sk-card-edge:   rgba(255, 255, 255, 0.9);
+    --sk-tile:        linear-gradient(135deg, #568ee4, #8354c8);
+    --sk-tile-edge:   rgba(255, 255, 255, 0.9);
+    --sk-tile-icon:   #ffffff;
+    --sk-gray-200:    #e8ebfa;
+    --sk-gray-300:    #d7ddf4;
+    --sk-panel:       #f6f8ffed;
+    --sk-disabled:    rgba(240, 232, 244, 0.9);
+    --sk-popup:       #fff7fb;
+    --sk-shade:       rgba(90, 50, 110, 0.32);
+    --sk-scroll:      #ff8cc6;
+    --sk-auth-brand:  linear-gradient(180deg, #11245090, transparent 19%, transparent 44%, #121d46d9 63%, #111a3ef5);
+    --sk-veil:        linear-gradient(115deg, #e1eeff88, #fff2fa30);
+    --sk-cursor:         image-set(url("../../img/cursors/anime.png") 1x, url("../../img/cursors/anime@2x.png") 2x) 4 3, auto;
+    --sk-cursor-pointer: image-set(url("../../img/cursors/anime-pointer.png") 1x, url("../../img/cursors/anime-pointer@2x.png") 2x) 16 14, pointer;
+
+    --an-font: "M PLUS Rounded 1c", "Segoe UI", system-ui, sans-serif;
+    --an-pink: #ff6fae;
+    --an-ink: var(--ui-text);
+    --an-glass: blur(12px) saturate(1.12);
+}
+
+/* ---------- Сцена ---------- */
+html[data-ui-theme="anime"] body {
+    font-family: var(--an-font) !important;
+    color: var(--ui-text) !important;
+    background-image: linear-gradient(155deg, #abdfff, #f8edff);
+}
+html[data-ui-theme="anime"] .ui-skin-bg { overflow: hidden; }
+html[data-ui-theme="anime"] .ui-skin-bg > i { background-position: 50% 32%; }
+html[data-ui-theme="anime"] .ui-skin-bg > i[style*="01-clouds"] { background-position: 60% 48%; }
+html[data-ui-theme="anime"] .ui-skin-bg > i[style*="05-airship"] { background-position: 24% 18%; }
+html[data-ui-theme="anime"] .ui-skin-bg::before {
+    content: ""; position: absolute; inset: auto -25% 0; height: 38%; z-index: 1;
+    background: radial-gradient(ellipse at 30% 105%, #fff9, transparent 52%),
+                radial-gradient(ellipse at 80% 98%, #ffe1fa88, transparent 42%);
+    animation: an-clouds 34s ease-in-out infinite alternate;
+}
+@keyframes an-clouds { from { transform: translateX(-14%); } to { transform: translateX(14%); } }
+html[data-ui-theme="anime"] .ui-legal {
+    background: var(--ui-surface); border-radius: var(--ui-radius);
+    box-shadow: var(--ui-shadow); backdrop-filter: var(--an-glass);
+}
+html[data-ui-theme="anime"] :is(input, select, textarea, button) { font-family: inherit; }
+html[data-ui-theme="anime"] ::selection { background: #ffc2dc; color: var(--an-ink); }
+html[data-ui-theme="anime"] ::-webkit-scrollbar { width: 12px; height: 12px; }
+html[data-ui-theme="anime"] ::-webkit-scrollbar-track { background: rgba(255, 230, 242, 0.6); }
+html[data-ui-theme="anime"] ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #ff8cc6, #b79bff); border-radius: 999px; border: 3px solid rgba(255, 230, 242, 0.9); }
+
+/* ---------- Шапка — парящая стеклянная капсула ---------- */
+html[data-ui-theme="anime"] .ui-nav {
+    top: 10px; margin: 10px 14px 0; border-radius: 26px;
+    background: var(--sk-nav); backdrop-filter: var(--an-glass); -webkit-backdrop-filter: var(--an-glass);
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    box-shadow: var(--ui-shadow);
+}
+html[data-ui-theme="anime"] .ui-brand__name { font-weight: 800; color: var(--ui-accent-text); letter-spacing: .04em; }
+html[data-ui-theme="anime"] .ui-brand__name::after { content: " ✈"; color: #ce467f; }
+html[data-ui-theme="anime"] .ui-brand__logo { border-radius: 50% !important; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #ffb3d6; }
+html[data-ui-theme="anime"] .ui-navlink { color: var(--ui-text-2); font-weight: 700; border-radius: 999px !important; }
+html[data-ui-theme="anime"] .ui-navlink:hover { background: rgba(255, 255, 255, 0.75); color: var(--ui-accent-text); }
+html[data-ui-theme="anime"] .ui-navlink--active,
+html[data-ui-theme="anime"] .ui-navlink--active:hover {
+    background: var(--sk-btn) !important; color: #fff !important;
+    box-shadow: 0 6px 16px -6px rgba(255, 111, 174, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+}
+html[data-ui-theme="anime"] .ui-navlink--active::after { content: "✦"; font-size: .7em; margin-left: .1rem; animation: an-twinkle 1.8s ease-in-out infinite; }
+html[data-ui-theme="anime"] .ui-navlink__count { background: #fff; color: var(--ui-accent-text); }
+html[data-ui-theme="anime"] .ui-avatar { background: var(--sk-btn); color: #fff; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #ffb3d6; }
+html[data-ui-theme="anime"] .ui-iconbtn { border-radius: 999px !important; color: var(--ui-text-2); }
+html[data-ui-theme="anime"] .ui-iconbtn:hover { background: rgba(255, 255, 255, 0.8); color: var(--ui-accent-text); }
+@keyframes an-twinkle { 0%, 100% { opacity: 1; transform: scale(1) rotate(0); } 50% { opacity: .4; transform: scale(.7) rotate(45deg); } }
+
+/* ---------- Заголовки ---------- */
+html[data-ui-theme="anime"] .ui-page-header {
+    background: linear-gradient(100deg, #f9fbfff5, #fff5faca);
+    border-bottom: 1px solid white;
+}
+html[data-ui-theme="anime"] .ui-page-header :is(h1,h2) {
+    font-weight: 800; color: var(--ui-text);
+}
+html[data-ui-theme="anime"] .ui-page-header h1::after,
+html[data-ui-theme="anime"] .ui-page-header h2::after {
+    content: "✦"; display: inline-block; margin-left: .35em; font-size: .7em; color: #e6639e;
+}
+html[data-ui-theme="anime"] h3 { font-weight: 800; color: var(--ui-text); }
+
+/* ---------- Карточки — матовое стекло ---------- */
+html[data-ui-theme="anime"] .ui-card {
+    background: var(--ui-surface);
+    backdrop-filter: var(--an-glass); -webkit-backdrop-filter: var(--an-glass);
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    box-shadow: inset 0 1px 0 #fff, var(--ui-shadow) !important;
+}
+html[data-ui-theme="anime"] .ui-card--hover { transition: transform .25s, box-shadow .25s; }
+html[data-ui-theme="anime"] .ui-card--hover:hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 #fff, 0 18px 40px -14px rgba(200, 70, 140, 0.55) !important; }
+
+/* ---------- Кнопки — розово-сиреневые капсулы с бликом ---------- */
+html[data-ui-theme="anime"] .ui-btn { text-transform: none; letter-spacing: .01em; font-size: .88rem; font-weight: 700; border-radius: 999px !important; }
+html[data-ui-theme="anime"] .ui-btn--primary {
+    background: var(--sk-btn); background-size: 200% 100%; color: #fff;
+    box-shadow: 0 8px 20px -8px rgba(255, 111, 174, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transition: background-position .5s, transform .15s, box-shadow .2s;
+}
+html[data-ui-theme="anime"] .ui-btn--primary:hover { background: var(--sk-btn-hover); transform: translateY(-1px); box-shadow: 0 12px 24px -8px rgba(255, 111, 174, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
+html[data-ui-theme="anime"] .ui-btn--ghost { background: rgba(255, 255, 255, 0.75); border: 1.5px solid #ffc2dc; color: var(--ui-accent-text); }
+html[data-ui-theme="anime"] .ui-btn--ghost:hover { background: #fff; border-color: var(--an-pink); }
+html[data-ui-theme="anime"] :is(button, a).bg-blue-600,
+html[data-ui-theme="anime"] :is(button, a).bg-indigo-600 { background: var(--sk-btn) !important; color: #fff !important; border-radius: 999px !important; }
+
+/* ---------- Плитки-иконки, бейджи ---------- */
+html[data-ui-theme="anime"] .ui-icon-tile { border-radius: 50% !important; }
+html[data-ui-theme="anime"] .ui-badge { border-radius: 999px !important; font-weight: 700; }
+
+/* ---------- Меню ---------- */
+html[data-ui-theme="anime"] .ui-menu {
+    background: rgba(255, 247, 252, 0.92) !important; backdrop-filter: var(--an-glass); -webkit-backdrop-filter: var(--an-glass);
+    border: 1.5px solid #fff; border-radius: 20px !important;
+}
+html[data-ui-theme="anime"] .ui-menu__label { color: var(--ui-accent-text); letter-spacing: .1em; }
+html[data-ui-theme="anime"] .ui-menu__label::before { content: "✿ "; }
+html[data-ui-theme="anime"] .ui-menu__item { border-radius: 12px !important; }
+html[data-ui-theme="anime"] .ui-menu__item:hover { background: rgba(255, 214, 236, 0.75); color: var(--ui-accent-text); }
+html[data-ui-theme="anime"] .ui-menu__item--active { background: var(--ui-accent-soft); color: var(--ui-accent-text); }
+html[data-ui-theme="anime"] .ui-menu__dot { background: #ffc2dc; }
+html[data-ui-theme="anime"] .ui-menu__item--active .ui-menu__dot { background: var(--an-pink); box-shadow: 0 0 6px var(--an-pink); }
+html[data-ui-theme="anime"] .ui-segment { border-radius: 999px !important; background: rgba(255, 255, 255, 0.6); }
+html[data-ui-theme="anime"] .ui-segment__item { border-radius: 999px !important; }
+html[data-ui-theme="anime"] .ui-segment__item--active,
+html[data-ui-theme="anime"] .ui-segment__item--active:hover { background: var(--sk-btn) !important; color: #fff !important; }
+
+/* ---------- Таблицы ---------- */
+html[data-ui-theme="anime"] .ui-table thead th { color: #454f85; background: #edf0ff; text-transform: none; letter-spacing: .02em; font-weight: 800; }
+html[data-ui-theme="anime"] .ui-table tbody tr:hover { background: var(--ui-surface-hover); }
+
+/* ---------- Поля ввода ---------- */
+html[data-ui-theme="anime"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="submit"]):not([type="button"]), select, textarea) {
+    border: 1.5px solid var(--ui-field-border) !important; border-radius: 14px !important; background-color: rgba(255, 255, 255, 0.85);
+}
+html[data-ui-theme="anime"] :is(input, select, textarea):focus { border-color: var(--ui-focus) !important; box-shadow: 0 0 0 4px var(--ui-ring) !important; }
+html[data-ui-theme="anime"] :is(input[type="checkbox"], input[type="radio"], input[type="range"], progress) { accent-color: var(--an-pink); }
+
+/* ---------- Чат, «Отменить», окна ---------- */
+html[data-ui-theme="anime"] .ui-chat__fab { background: var(--sk-btn) !important; color: #fff !important; box-shadow: 0 0 0 3px #fff, 0 12px 28px -8px rgba(255, 111, 174, 0.9) !important; }
+html[data-ui-theme="anime"] .ui-undo { border-radius: 999px !important; border: 1.5px solid #fff; }
+html[data-ui-theme="anime"] :is(.ui-consent__card, .ui-idle__card, .ui-modal, .ui-chat__panel) { border: 1.5px solid #fff !important; border-radius: 24px !important; }
+
+/* ---------- Вход ---------- */
+html[data-ui-theme="anime"] body:has(.auth) { --sk-veil: transparent; }
+html[data-ui-theme="anime"] .auth__brand {
+    padding: clamp(24px, 4vw, 72px); color: white; gap: 24px;
+    text-shadow: 0 2px 10px #0f204599;
+}
+html[data-ui-theme="anime"] .auth__brand::after { background: none; }
+html[data-ui-theme="anime"] .auth .auth__brand .text-white,
+html[data-ui-theme="anime"] .auth .auth__brand .auth__feature,
+html[data-ui-theme="anime"] .auth .auth__brand [style*="color:#"],
+html[data-ui-theme="anime"] .auth__lead { color: #edf6ff !important; }
+html[data-ui-theme="anime"] body:has(.is-on[style*="05-airship"]) .auth__brand > div:first-child {
+    align-self: flex-end;
+}
+html[data-ui-theme="anime"] .auth__brand > div:nth-child(2) { margin-top: auto; }
+html[data-ui-theme="anime"] .auth__headline {
+    color: white; font-weight: 800; font-size: clamp(28px, 3vw, 54px);
+    max-width: 22ch; text-wrap: balance; line-height: 1.13;
+}
+html[data-ui-theme="anime"] .auth__lead { max-width: 62ch; }
+html[data-ui-theme="anime"] .auth__features { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 20px; }
+html[data-ui-theme="anime"] .auth__feature-icon { color: #ffd1e8; }
+html[data-ui-theme="anime"] .auth__card {
+    background: #ffffffef; border: 1px solid white; border-radius: 26px;
+    padding: clamp(20px, 3vw, 38px); max-width: 432px;
+}
+html[data-ui-theme="anime"] .auth__card::before {
+    content: ""; display: block; height: 46px; margin-bottom: 12px;
+    background: url("../../img/anime/flight.svg") left center / contain no-repeat;
+}
+html[data-ui-theme="anime"] .auth button[type="submit"] {
+    background: var(--sk-btn) !important; border-radius: 14px !important;
+    box-shadow: 0 6px 16px -6px #5651bca6;
+}
+html[data-ui-theme="anime"] .auth button[type="submit"]:hover { background: var(--sk-btn-hover) !important; }
+@media (min-width: 1024px) {
+    html[data-ui-theme="anime"] .auth { grid-template-columns: 58% 42%; }
+    html[data-ui-theme="anime"] body:has(.auth) .ui-skin-bg { right: 42%; background: #19274e; }
+    html[data-ui-theme="anime"] body:has(.auth) .ui-skin-bg > i {
+        height: 78%; mask-image: linear-gradient(black 66%, transparent);
+    }
+    html[data-ui-theme="anime"] body:has(.auth) .ui-skin-bg > i[style*="01-clouds"] { height: 69%; }
+    html[data-ui-theme="anime"] .auth__main {
+        padding-block: 80px;
+        background: radial-gradient(ellipse at 100% 90%, #ffdfef, transparent 58%),
+                    linear-gradient(155deg, #d6ebff, #f4f4ff 56%, #f5eefe);
+    }
+}
+@media (min-width: 1024px) and (max-height: 800px) {
+    html[data-ui-theme="anime"] .auth__brand { padding: 26px 34px; gap: 14px; }
+    html[data-ui-theme="anime"] .auth__headline { font-size: 30px; max-width: 30ch; }
+    html[data-ui-theme="anime"] .auth__lead { font-size: 15px; margin-top: 10px; }
+    html[data-ui-theme="anime"] .auth__features { margin-top: 14px; }
+}
+@media (max-width: 1023px) {
+    html[data-ui-theme="anime"] body:has(.auth) .ui-skin-bg { bottom: auto; height: 42svh; }
+    html[data-ui-theme="anime"] .auth__main {
+        justify-content: flex-start; padding: 29svh 14px 28px;
+        background: linear-gradient(transparent 23svh, #eef2ff 42svh, #fff1f8);
+    }
+    html[data-ui-theme="anime"] .auth__card::before { display: none; }
+    html[data-ui-theme="anime"] .auth__mobile-brand { margin-bottom: 1rem; }
+    html[data-ui-theme="anime"] .auth__main > .absolute { background: #ffffffde; border-radius: 50%; }
+}
+
+/* ---------- Лепестки сакуры и искорки (anime-skin.js) ---------- */
+.an-petals, .an-spark { display: none; }
+/* лепестки — ПОД содержимым (z-index: -1, над фоновой картинкой): поверх текста они мешали читать */
+html[data-ui-theme="anime"] .an-petals { display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+html[data-ui-theme="anime"] .an-petal {
+    position: absolute; top: -40px; width: var(--s, 14px); height: calc(var(--s, 14px) * .8);
+    animation: an-fall var(--d, 12s) linear var(--delay, 0s) infinite;
+}
+html[data-ui-theme="anime"] .an-petal::before {
+    content: ""; position: absolute; inset: 0; border-radius: 100% 0 100% 0;
+    background: linear-gradient(135deg, #ffe0ee, #ff9cc9);
+    box-shadow: inset 0 0 0 1px rgba(255, 130, 180, 0.35);
+    animation: an-sway var(--sw, 3s) ease-in-out infinite alternate;
+}
+@keyframes an-fall {
+    0%   { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
+    8%   { opacity: .95; }
+    100% { transform: translate3d(var(--dx, -120px), 108vh, 0) rotate(var(--r, 540deg)); opacity: .85; }
+}
+@keyframes an-sway { from { transform: translateX(-14px) rotateY(0deg); } to { transform: translateX(14px) rotateY(70deg); } }
+html[data-ui-theme="anime"] .an-spark {
+    display: block; position: fixed; z-index: 2147483000; pointer-events: none;
+    width: 12px; height: 12px; translate: -50% -50%;
+    background: radial-gradient(circle, #fff 0 25%, transparent 30%),
+                conic-gradient(from 0deg, transparent 0 40deg, #fff 45deg, transparent 50deg 130deg, #fff 135deg, transparent 140deg 220deg, #fff 225deg, transparent 230deg 310deg, #fff 315deg, transparent 320deg);
+    filter: drop-shadow(0 0 3px #ff6fae) drop-shadow(0 0 6px #ffb3d6);
+    animation: an-spark .7s ease-out forwards;
+}
+@keyframes an-spark { from { transform: scale(1) rotate(0); opacity: 1; } to { transform: translateY(14px) scale(.2) rotate(90deg); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-ui-theme="anime"] .ui-skin-bg::before { animation: none; }
+    html[data-ui-theme="anime"] .ui-skin-bg > i { transition: none; }
+    html[data-ui-theme="anime"] .an-petals { display: none; }
+    html[data-ui-theme="anime"] .ui-navlink--active::after,
+    html[data-ui-theme="anime"] .ui-page-header h1::after,
+    html[data-ui-theme="anime"] .ui-page-header h2::after { animation: none; }
+}
+html[data-ui-theme="anime"] .ui-consent__icon { background: var(--sk-btn) !important; color: #fff !important; border-radius: 50% !important; }
+html[data-ui-theme="anime"] button.bg-gray-800 { background: var(--sk-btn) !important; color: #fff !important; border-color: transparent !important; border-radius: 999px !important; box-shadow: 0 8px 20px -8px rgba(255, 111, 174, 0.9) !important; }
